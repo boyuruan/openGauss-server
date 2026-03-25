@@ -16,8 +16,8 @@ English | [简体中文](./README.md)
     - [Downloading openGauss](#downloading-opengauss)
     - [Compiling Third-Party Software](#compiling-third-party-software)
     - [Building Code](#building-code)
-        - [Using build.sh to Compile Code](#using-buildsh-to-compile-code)
-        - [Using Commands to Compile Code](#using-commands-to-compile-code)
+      - [Using build.sh to Compile Code](#using-buildsh-to-compile-code)
+      - [Using Commands to Compile Code](#using-commands-to-compile-code)
     - [Compiling an Installation Package](#compiling-an-installation-package)
 - [Quick Start](#quick-start)
 - [Documents](#documents)
@@ -409,11 +409,11 @@ The software dependencies are as follows.
 | openssl-devel| 1.1.1m     |
 
 ```shell
-yum install libaio-devel flex bison ncurses-devel glibc-devel patch readline-devel jemalloc-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel
+yum install libaio-devel flex bison ncurses-devel glibc-devel patch readline-devel jemalloc-devel libcgroup-devel libcurl-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel zstd zstd-devel java-1.8.0-openjdk-devel openssl-devel util-linux binutils make perl
 ### lsb_release installed in CentOS
-yum install redhat-lsb-core
+# yum install redhat-lsb-core
 ### lsb_release installed in openEuler
-yum install dkms
+# yum install dkms
 ```
 
 ### Downloading openGauss
@@ -733,7 +733,7 @@ If the following information is displayed, the compilation and installation are 
    mkdir cmake_build && cd cmake_build
    cmake .. -DENABLE_MULTIPLE_NODES=OFF -DENABLE_THREAD_SAFETY=ON -DENABLE_READLINE=ON -DENABLE_MOT=ON
    # openEuler 22.03 or openEuler 24.03
-   cmake .. -DENABLE_MULTIPLE_NODES=OFF -DENABLE_THREAD_SAFETY=ON -DENABLE_READLINE=ON -DENABLE_MOT=ON -DENABLE_OPENEULER_MAJOR=ON
+   cmake .. -DENABLE_MULTIPLE_NODES=OFF -DENABLE_THREAD_SAFETY=ON -DENABLE_READLINE=ON -DENABLE_OPENEULER_MAJOR=ON -DENABLE_HTAP=OFF -DENABLE_MOT=OFF -DENABLE_OPENSSL3=ON
    ```
 
     > **Notice**

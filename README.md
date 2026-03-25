@@ -2,7 +2,7 @@
 
 [English](./README.en.md) | 简体中文
 
-- [什么是openGauss](#什么是openGauss)
+- [什么是openGauss](#什么是opengauss)
 - [安装](#安装)
   - [创建配置文件](#创建配置文件)
   - [初始化安装环境](#初始化安装环境)
@@ -16,8 +16,8 @@
   - [下载openGauss](#下载opengauss)
   - [编译第三方软件](#编译第三方软件)
   - [代码编译](#代码编译)
-      - [使用build.sh编译代码](#使用buildsh编译代码)
-      - [使用命令编译代码](#使用命令编译代码)
+    - [使用build.sh编译代码](#使用buildsh编译代码)
+    - [使用命令编译代码](#使用命令编译代码)
   - [编译安装包](#编译安装包)
 - [快速入门](#快速入门)
 - [文档](#文档)
@@ -406,11 +406,11 @@ openGauss支持以下操作系统：
 | java-1.8.0-openjdk-devel| 1.8     |
 
 ```shell
-yum install libaio-devel flex bison ncurses-devel glibc-devel patch readline-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel java-1.8.0-openjdk-devel
+yum install libaio-devel flex bison ncurses-devel glibc-devel patch readline-devel libedit-devel libxml2-devel lz4-devel numactl-devel unixODBC-devel java-1.8.0-openjdk-devel util-linux binutils make perl
 ### centos中安装lsb_release
-yum install redhat-lsb-core
+# yum install redhat-lsb-core
 ### openEuler安装lsb_release
-yum install dkms
+# yum install dkms
 ```
 
 ### 下载openGauss
@@ -730,7 +730,7 @@ openGauss-server中的build.sh是编译过程中的重要脚本工具。该工�
    mkdir cmake_build && cd cmake_build
    cmake .. -DENABLE_MULTIPLE_NODES=OFF -DENABLE_THREAD_SAFETY=ON -DENABLE_READLINE=ON -DENABLE_MOT=ON
    # openEuler22.03或openEuler24.03版本
-   cmake .. -DENABLE_MULTIPLE_NODES=OFF -DENABLE_THREAD_SAFETY=ON -DENABLE_READLINE=ON -DENABLE_MOT=ON -DENABLE_OPENEULER_MAJOR=ON
+   cmake .. -DENABLE_MULTIPLE_NODES=OFF -DENABLE_THREAD_SAFETY=ON -DENABLE_READLINE=ON -DENABLE_OPENEULER_MAJOR=ON -DENABLE_HTAP=OFF -DENABLE_MOT=OFF -DENABLE_OPENSSL3=ON
    ```
 
     > **注意**
